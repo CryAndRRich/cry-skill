@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "cryskill",
+  "description": "Personal Claude Code plugins: own skills and MCP servers.",
+  "owner": {
+    "name": "CrySkill"
+  },
+  "plugins": [
+    {
+      "name": "cry",
+      "description": "Personal working rules (cry-core, cry-ml, cry-readme, cry-study, cry-subject, cry-evolve), cry-tools MCP (cross-project CLAUDE.md lookup, shortcut debt ledger, learnings inbox), MarkItDown and codebase-memory MCPs, and an RTK hook for compact command output.",
+      "source": "./plugins/cry",
+      "category": "productivity"
+    }
+  ]
+}

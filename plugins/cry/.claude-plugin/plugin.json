@@ -1,0 +1,9 @@
+{
+  "name": "cry",
+  "version": "0.6.1",
+  "description": "Personal working rules (cry-core, cry-ml, cry-readme, cry-study, cry-subject, cry-evolve), cry-tools MCP (cross-project CLAUDE.md lookup, shortcut debt ledger, learnings inbox), MarkItDown and codebase-memory MCPs, and an RTK hook for compact command output.",
+  "author": {
+    "name": "CryAndRRich",
+    "url": "https://github.com/CryAndRRich"
+  }
+}

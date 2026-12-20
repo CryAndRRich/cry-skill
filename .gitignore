@@ -1,0 +1,7 @@
+# Personal learnings inbox: private, never pushed
+LEARNINGS.md
+
+# OS and tool caches
+.DS_Store
+__pycache__/
+.ruff_cache/
