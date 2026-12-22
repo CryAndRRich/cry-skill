@@ -22,6 +22,17 @@ Colours, word limits and slide counts differ per project: take them from the pro
 - Figures pasted from a report onto a gradient background: redraw them with the tool's own shapes. Arrows: 90 degree elbows with rounded corners.
 - Course project decks: check every number against the report and the content against the grading guide and lectures; use the lecture terminology. Flag any value that had to be estimated.
 
+## Canva (token use)
+
+Every Canva tool result stays in the conversation and is re-sent on each later turn, so keep results small.
+
+- Overview of a design: `read-design` with `fields` `design_metadata` and `page_metadata` only. Then read `design_content` only for the pages being changed (`page_indices`). Never re-read the whole design.
+- Thumbnails: only of the pages just edited, once after the whole batch of edits, not after each operation. No thumbnails of the whole design unless the user asks.
+- One editing transaction per task: open it once (its `code_guide` is long), put every operation on a page into one `edit-design-v2` call, commit once at the end.
+- Draft all text in chat first and let the user approve it, then apply it in one pass. No trial-and-error rounds in Canva.
+- Large edits (many pages) go to a subagent, so Canva results stay in its context and the main chat gets a summary. Ask before starting it, as for any background subagent.
+- After finishing a design, suggest `/compact` or a new session before moving to other work.
+
 ## Spreadsheets
 
 - Hide default gridlines. Outer border medium, inner lines thin and light, header row with a heavier line above and below. After reordering rows, clear all borders in the table and redraw them, so no stale lines remain.

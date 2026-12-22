@@ -1,6 +1,6 @@
 ---
 name: cry-core
-description: The user's personal working rules for every Claude Code session, in any project. Use at the start of every task (coding, docs, reports, research, server commands, git). Covers language, when to ask before acting, git and server sync, the local machine limits, run commands, code style, repo layout, verification, reports and research. Read references/ files when the task touches reports, servers, code review or visual work (slides, spreadsheets, charts, UI).
+description: The user's personal working rules for every Claude Code session, in any project. Use at the start of every task (coding, docs, reports, research, server commands, git). Covers language, when to ask before acting, git and server sync, the local machine limits, run commands, code style, repo layout, verification, reports and research. Read references/ files when the task touches reports, servers, code review or visual work (slides, spreadsheets, charts, UI, Canva).
 ---
 
 # Personal working rules
@@ -10,7 +10,7 @@ These rules come from the user's own corrections across many projects. A project
 ## 1. Language and replies
 
 - Chat with the user in Vietnamese, including short progress updates and background-task notices.
-- Every file is 100% English: code, comments, commit messages, docs, configs. Exceptions: reports under `lead/` (see references/reports.md), READMEs of internal repos (see the `cry-readme` skill), tutoring lessons (see the `cry-study` skill), question banks and quizzes (language chosen per quiz, see the `cry-subject` skill), and slide or spreadsheet content, whose language the project sets.
+- Every file is 100% English: code, comments, commit messages, docs, configs. Exceptions: reports under `lead/` (see references/reports.md), READMEs of internal repos (see the `cry-readme` skill), tutoring lessons (see the `cry-study` skill), question banks and quizzes (language chosen per quiz, see the `cry-subject` skill), UI text of the `cry-hust` planner (Vietnamese), and slide or spreadsheet content, whose language the project sets.
 - Keep technical terms in English (fine-tune, baseline, sensitivity, LLM) instead of stiff word-by-word translations.
 - Short, direct answers. No sections the user did not ask for.
 - Never run `open` on images or files. Give a markdown link with the path relative to the workspace root, not the shell cwd.
@@ -118,11 +118,11 @@ When the user asks for a review, follow references/code-review.md. A review repo
 
 ## 10. Specialised skills
 
-For training runs, Kaggle notebooks, competitions and experiment versions, also use the `cry-ml` skill. For tutoring lessons use `cry-study`; for course material, question banks, quizzes and cheatsheets use `cry-subject`.
+For training runs, Kaggle notebooks, competitions and experiment versions, also use the `cry-ml` skill. For tutoring lessons use `cry-study`; for course material, question banks, quizzes and cheatsheets use `cry-subject`; for HUST semester timetables use `cry-hust`.
 
 ## 11. Visual work
 
-For slides, spreadsheets, charts, posters and UI, follow references/visual-style.md.
+For slides, spreadsheets, charts, posters and UI, follow references/visual-style.md. Before any Canva tool call, read its Canva section (token use).
 
 ## 12. Learnings inbox
 

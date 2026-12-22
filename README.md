@@ -16,11 +16,14 @@ cry-skill/
 │       │   ├── cry-readme/       README writing and repo reorganisation
 │       │   ├── cry-study/        tutoring lessons in LaTeX
 │       │   ├── cry-subject/      course material, question banks, HTML quizzes, cheatsheets
+│       │   ├── cry-hust/         offline HUST timetable planner: SKILL.md opens app/ in the browser
+│       │   │   └── app/          index.html, style.css, core.js (parsing, search), app.js (UI), vendor/ (SheetJS)
 │       │   └── cry-evolve/       folds LEARNINGS.md into the skills, one approved group at a time
 │       ├── mcp/                  server.py: cry-tools (list_claude_projects, read_claude_file, debt_ledger, log_learning)
 │       ├── hooks/                hooks.json: RTK compression of Bash output
 │       └── .mcp.json             MCP servers: cry-tools, markitdown, codebase-memory
 ├── .gitignore                    ignores LEARNINGS.md and OS and tool caches
+├── CHANGELOG.md                  one entry per version pushed to GitHub
 ├── LEARNINGS.md                  local only, git-ignored: the learnings inbox, created on first write
 ├── LICENSE                       MIT
 └── README.md                     this file
@@ -40,7 +43,7 @@ In a Claude Code terminal session the same works as `/plugin marketplace add ~/c
 
 ## Token savers
 
-Third-party tools the plugin wires in. Install them once per machine; each is optional and the plugin works without it.
+Third-party tools the plugin wires in. MarkItDown runs through `uv` with nothing else to install; the others are installed once per machine, each is optional and the plugin works without it.
 
 ```bash
 brew install rtk-ai/tap/rtk-oss                                 # RTK, Apache-2.0 edition: the plugin's Bash hook runs commands through it
@@ -55,6 +58,7 @@ codebase-memory-mcp: download `codebase-memory-mcp-<os>-<arch>.tar.gz` from its 
 | RTK | The hook in `hooks/hooks.json` rewrites known commands (`git status`, `pytest`, `ls`, ...) to `rtk ...`, which returns compact output. `rtk init -g` is not needed and nothing in `~/.claude/` changes; rtk may still print a "no hook installed" notice. Without `rtk` on PATH the hook does nothing. `rtk gain` shows the savings. |
 | codebase-memory | Indexes a repo into `~/.cache/codebase-memory-mcp/` and answers structure, caller and search queries instead of whole-file reads. Writes nothing into the repo. |
 | pyright-lsp | Go to definition, references and type errors without reading files. |
+| MarkItDown | Converts PDF, Word, PowerPoint, Excel and HTML to Markdown (`convert_to_markdown`), far smaller than reading pages as images. Started by `.mcp.json` with `uvx markitdown-mcp`; the first run downloads it. |
 
 ## Learnings inbox
 
@@ -66,6 +70,25 @@ Each user grows their own copy of the skills:
 
 If the clone is not found automatically, set `CRY_REPO` to its path in `plugins/cry/.mcp.json`.
 
+## HUST timetable planner (cry-hust)
+
+A single page that plans a HUST semester timetable on your machine: no server, no network, no install. The timetable file never leaves the browser.
+
+- Open it by asking Claude "mở xếp lịch" (or "xếp thời khoá biểu"), or open `plugins/cry/skills/cry-hust/app/index.html` directly.
+- Pick the school's timetable file (.xlsx, or .csv; an ANSI-saved CSV works but course names lose their accents, so prefer the .xlsx or a "CSV UTF-8" export).
+- Add courses one by one, or paste a registration table or any text with course codes into the search box or "Dán danh sách".
+
+| Step | What the page does |
+|---|---|
+| Constraints | half-days off, earliest start and latest end, programme (CT CHUẨN, ELITECH, ...), hide closed / unopened / full classes |
+| Search | every conflict-free combination, up to 200,000; LT + BT pairs, required TN/TH, teaching weeks (alternate-week classes do not clash) |
+| Ranking | fewest days on campus, most half-days off, fewest gaps, earliest finish, latest start, least morning or afternoon time |
+| No result | names the course with no class left and why, or the two courses that always clash |
+| Manual choice | untick or pin classes per course; swap a class from a list; press and drag a block onto a green drop zone |
+| Output | registration codes (copy gives code and course name per line), saved plans, PNG image, .ics calendar for Google Calendar or Outlook |
+
+The last file, chosen courses and settings stay in the browser for the next visit.
+
 ## Extending
 
 | Change | Where |
@@ -74,11 +97,12 @@ If the clone is not found automatically, set `CRY_REPO` to its path in `plugins/
 | New MCP tool | a function decorated with `@mcp.tool()` in `plugins/cry/mcp/server.py` |
 | Folders scanned by cry-tools | `CRY_SCAN_ROOTS` in `plugins/cry/.mcp.json`, several separated by `:` |
 
-After any change: bump `version` in `plugins/cry/.claude-plugin/plugin.json` and update the marketplace.
+After any change: bump `version` in `plugins/cry/.claude-plugin/plugin.json`, update the top entry of `CHANGELOG.md`, and update the marketplace.
 
 ## Credits
 
 - Code-style and review rules adapted from Ponytail (github.com/DietrichGebert/ponytail, MIT).
+- Bundled: SheetJS Community Edition (github.com/SheetJS/sheetjs, Apache-2.0) in `cry-hust/app/vendor/`, licence alongside it. The planner's feature set was inspired by tkb-hust (hungitb.github.io/tkb-hust); no code was taken.
 - Used as installed tools, not copied: RTK (github.com/rtk-ai/rtk, Apache-2.0 OSS edition), codebase-memory-mcp (github.com/DeusData/codebase-memory-mcp, MIT), pyright-lsp (github.com/anthropics/claude-plugins-official), MarkItDown (github.com/microsoft/markitdown, MIT).
 
 ## License

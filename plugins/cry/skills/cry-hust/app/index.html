@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cry-hust · Xếp thời khoá biểu HUST</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">TKB</span>
+      <div>
+        <div class="brand-name">cry-hust</div>
+        <div class="brand-sub">Xếp thời khoá biểu HUST, chạy hoàn toàn trên máy bạn</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div id="fileChip" class="file-chip" hidden></div>
+      <button id="themeBtn" class="btn ghost" type="button" title="Đổi giao diện sáng/tối">Sáng/Tối</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section class="panel">
+        <h2><span class="step">1</span>File thời khoá biểu</h2>
+        <label id="dropZone" class="drop">
+          <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" hidden>
+          <strong>Chọn hoặc kéo thả file</strong>
+          <span>.xlsx hoặc .csv do trường công bố</span>
+        </label>
+        <div id="fileStatus" class="hint"></div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="step">2</span>Học phần</h2>
+        <div class="search-row">
+          <div class="search">
+            <input id="courseSearch" type="text" placeholder="Mã hoặc tên học phần" title="Nhập mã hoặc tên; dán cả danh sách cũng được" autocomplete="off" disabled>
+            <div id="suggest" class="suggest" hidden></div>
+          </div>
+          <button id="bulkBtn" class="btn" type="button" disabled title="Dán nhiều mã học phần cùng lúc">Dán danh sách</button>
+        </div>
+        <div id="bulkMsg" class="hint bulk-msg" hidden></div>
+        <div id="courseList" class="course-list"></div>
+        <div id="creditSum" class="hint"></div>
+      </section>
+
+      <section class="panel">
+        <h2><span class="step">3</span>Ràng buộc</h2>
+        <div class="label">Buổi muốn nghỉ</div>
+        <div id="offGrid" class="off-grid"></div>
+        <div class="row2">
+          <label class="field">Không học trước
+            <select id="fromSel"></select>
+          </label>
+          <label class="field">Không học sau
+            <select id="toSel"></select>
+          </label>
+        </div>
+        <div class="label">Lọc lớp</div>
+        <label class="check"><input id="hideClosed" type="checkbox"> Ẩn lớp đã kết thúc đăng ký</label>
+        <label class="check"><input id="hideUnopened" type="checkbox"> Ẩn lớp chưa/không mở đăng ký</label>
+        <label class="check"><input id="hideFull" type="checkbox"> Ẩn lớp đã đầy</label>
+        <div class="label">Chương trình</div>
+        <div id="programBox" class="chips"></div>
+      </section>
+
+      <button id="solveBtn" class="btn primary wide" type="button" disabled>Xếp thời khoá biểu</button>
+    </aside>
+
+    <main class="main">
+      <section id="emptyState" class="empty">
+        <h1>Xếp thời khoá biểu trong vài giây</h1>
+        <ol>
+          <li>Chọn file thời khoá biểu của kỳ (trường đăng trong thông báo đăng ký lớp).</li>
+          <li>Thêm các học phần muốn học. Bấm <b>Lớp</b> để bỏ những lớp không muốn.</li>
+          <li>Đánh dấu buổi muốn nghỉ, rồi bấm <b>Xếp thời khoá biểu</b>.</li>
+        </ol>
+        <p class="hint">File chỉ được đọc trong trình duyệt, không gửi đi đâu. Lựa chọn của bạn được lưu lại cho lần mở sau.</p>
+      </section>
+
+      <section id="resultView" hidden>
+        <div class="result-head">
+          <div>
+            <div id="resultCount" class="big"></div>
+            <div id="resultSub" class="hint"></div>
+          </div>
+          <div class="result-tools">
+            <label class="field inline">Sắp xếp
+              <select id="sortSel">
+                <option value="days">Ít ngày lên trường</option>
+                <option value="halves">Nhiều buổi nghỉ</option>
+                <option value="gaps">Ít giờ trống giữa các ca</option>
+                <option value="early">Về sớm</option>
+                <option value="late">Đi học muộn</option>
+                <option value="morning">Ít học buổi sáng</option>
+                <option value="afternoon">Ít học buổi chiều</option>
+                <option value="none">Thứ tự tìm thấy</option>
+              </select>
+            </label>
+            <div class="pager">
+              <button id="prevBtn" class="btn" type="button" title="Phím ←">‹</button>
+              <span id="pageText"></span>
+              <button id="nextBtn" class="btn" type="button" title="Phím →">›</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="alerts"></div>
+
+        <div id="planBox" hidden>
+          <div class="reg-bar">
+            <div>
+              <div class="label">Mã lớp để đăng ký</div>
+              <div id="regCodes" class="reg-codes"></div>
+            </div>
+            <div class="actions">
+              <button id="copyBtn" class="btn" type="button">Copy mã lớp</button>
+              <button id="saveBtn" class="btn" type="button">Lưu phương án</button>
+              <button id="pngBtn" class="btn" type="button">Tải ảnh PNG</button>
+              <button id="icsBtn" class="btn" type="button">Xuất lịch .ics</button>
+            </div>
+          </div>
+          <div id="stats" class="stats"></div>
+          <div id="dragHint" class="drag-hint">Bấm vào một ô để xem các lớp khác của môn đó. Bấm giữ rồi kéo để đổi lớp ngay trên lưới.</div>
+          <div id="timetable" class="timetable"></div>
+          <div id="unscheduled"></div>
+          <table class="detail">
+            <thead>
+              <tr><th>Học phần</th><th>Mã lớp</th><th>Loại</th><th>Lịch học</th><th>Ghi chú</th><th>Mã cùng lịch</th><th></th></tr>
+            </thead>
+            <tbody id="detailBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="savedView" class="panel saved" hidden>
+        <h2>Phương án đã lưu</h2>
+        <div id="savedList"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="classDialog" class="dialog">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <div id="dlgTitle" class="dlg-title"></div>
+          <div id="dlgSub" class="hint"></div>
+        </div>
+        <button class="btn" value="close">Đóng</button>
+      </div>
+      <div id="dlgBody" class="dialog-body"></div>
+    </form>
+  </dialog>
+
+  <dialog id="icsDialog" class="dialog small">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-head">
+        <div class="dlg-title">Xuất lịch sang Google Calendar / Outlook</div>
+      </div>
+      <div class="dialog-body">
+        <p class="hint">Tuần trong file là số tuần của năm học. Cho biết một mốc để đổi sang ngày thật.</p>
+        <div class="row2">
+          <label class="field">Tuần số
+            <input id="icsWeek" type="number" min="1" max="60">
+          </label>
+          <label class="field">có Thứ 2 là ngày
+            <input id="icsDate" type="date">
+          </label>
+        </div>
+        <div class="dialog-foot">
+          <button class="btn" value="cancel">Huỷ</button>
+          <button id="icsGo" class="btn primary" value="ok">Tải file .ics</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="bulkDialog" class="dialog small">
+    <form method="dialog" class="dialog-inner">
+      <div class="dialog-head">
+        <div>
+          <div class="dlg-title">Thêm nhiều học phần</div>
+          <div class="hint">Dán bất kỳ đoạn nào có mã học phần, ví dụ bảng "Kết quả đăng ký học phần". Tên môn, ngày, số tín chỉ được bỏ qua.</div>
+        </div>
+      </div>
+      <div class="dialog-body">
+        <textarea id="bulkText" rows="10" placeholder="IT3180E	Nhập môn Công nghệ phần mềm	...&#10;SSH1141	Lịch sử Đảng cộng sản Việt Nam	..."></textarea>
+        <div id="bulkPreview" class="hint"></div>
+        <label class="check"><input id="bulkReplace" type="checkbox"> Thay danh sách hiện tại (bỏ các môn đang chọn)</label>
+        <div class="dialog-foot">
+          <button class="btn" value="cancel">Huỷ</button>
+          <button id="bulkGo" class="btn primary" value="ok">Thêm các môn</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="vendor/xlsx.full.min.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
