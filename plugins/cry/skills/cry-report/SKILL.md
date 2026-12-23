@@ -1,4 +1,11 @@
-# Reports and research
+---
+name: cry-report
+description: The user's rules for written reports - project reports under lead/ (Vietnamese Markdown), course proposals and final reports (English LaTeX) and homework write-ups. Use before writing, editing, translating or checking any report ("viết báo cáo", "sửa report", "proposal", "final report"). For research papers and literature surveys use cry-research as well.
+---
+
+# cry-report
+
+All cry-core rules still apply. Citation checks follow the Citations section of `cry-research`.
 
 Two kinds of report, with different rules. Section A applies to both.
 
@@ -12,6 +19,7 @@ Two kinds of report, with different rules. Section A applies to both.
 - Before a large rewrite, propose a top-down outline (big parts, then sub-points) and wait for approval.
 - When asked to fix wording, change words only: never add sentences or restore sentences the user deleted. Keep the user's own wording and layout choices.
 - Figures: refine the version the user picked, never redesign. Orthogonal arrows with rounded corners, no overlapping text, figure text in English. Generate figures from a script (never hand-edit images) and open the PNG/PDF to check it. Delete rejected options right away.
+- Report, slides, README and command help tell the same story about how the data was made, above all who labelled it (people or an LLM) and who did the second pass. Before publishing, compare that statement in all of them with the project records. If they disagree, tell the user and propose fixing the wrong one; making another document neutral does not fix it. Never write that people labelled the data without evidence.
 - Finally, reread the whole file as an outsider who has never seen the project. Rewrite any sentence that needs inside knowledge.
 
 ## B. Project reports (folders under `lead/`): Markdown, Vietnamese
@@ -32,15 +40,9 @@ Two kinds of report, with different rules. Section A applies to both.
 - References: peer-reviewed conference or journal papers only, no arXiv-only preprints. Look each one up online before adding it and drop unconfirmed fields. Use `\cite{}` with a bibliography at the end (BibTeX or `\bibitem`). Respect the course's limit on the number of references.
 - Careful academic register. Section and subsection titles are noun phrases. A proposal is written in the future tense and never mentions difficulties met along the way.
 - LaTeX conventions: `itemize` only, never `enumerate` (ordered steps get bold labels such as "Step 1 - ..."). No ";". Limit ":" to labels, refs, URLs and quoted paper titles. Table text left-aligned, cells are phrases without a final period.
+- Default layout unless the project or its template says otherwise: `article`, 11pt, a4paper, 2.5 cm margins, Latin Modern (T1 `fontenc` + `lmodern`, no Times/newtx), default line spacing and default serif bold headings. `\small` only for tables and captions.
+- Figures use the body font. For Latin Modern in matplotlib (fonts ship with it): `font.family` "cmr10", `mathtext.fontset` "cm", `axes.unicode_minus` False, `axes.formatter.use_mathtext` True, `fontfamily="cmb10"` for bold. In plain text cmr10 draws `<`, `>`, `_` and `|` as wrong glyphs: write them in math mode or as words. Draw at the real text width (about 6.3 in) and include at `\linewidth`. Leave clear padding between text and box edges.
 - After every edit, check with a script: balanced `{}`, matching `\begin`/`\end`, zero `enumerate`, every `\cite{}` has an entry, no non-ASCII characters. Compile with `tectonic` in the scratchpad and make sure the log has no `Overfull \hbox`.
 - Once the user has fixed the page layout, an edit must keep every page boundary: compare the first and last words of each page with the previous build, and trim on the same page wherever text was added.
 - Homework: write the README first and wait for approval before exporting to PDF (pandoc + tectonic) or zipping. Answer exactly what the exercise asks.
 - Submissions with their own template (for example ACL): ask which `.tex` file is canonical before editing, and add no spacing tweaks the template does not allow.
-
-## D. Research and surveys
-
-- Focus on the last two years before the survey date (write the date down). Prefer method papers; skip papers that only introduce or benchmark a foundation model. Prefer conference papers; arXiv is fine when the idea is strong.
-- Download PDFs and clone repos (shallow, read-only), at most 15 PDFs and 15 repos per round. Read PDFs through the markitdown MCP; open specific pages with Read only for broken tables or figures. Record how deeply each source was read (full text, sections, abstract). Retry a failed download at most twice.
-- Record a reference repo (URL, commit, license) and the paper for every candidate method.
-- For every method ask: does it really do what it claims, where are labels used, is the protocol comparable.
-- Name reference files `<year>_<ShortName>_<venue>.pdf` and list each one in an index file.

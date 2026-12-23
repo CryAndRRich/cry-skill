@@ -2,6 +2,16 @@
 
 One entry per version pushed to GitHub, covering everything since the previous pushed version. One short line per change; details live in README and the skills.
 
+## 0.8.3
+
+- Split `cry-core` into `cry-code`, `cry-repo` (replaces `cry-readme`), `cry-server`, `cry-report` and `cry-visual`; `cry-core` keeps the safety rules and a table of which skill to load.
+- Added `cry-research`: surveys, citations, paper results, writing, review and submission.
+- A direct instruction from the user now outranks every rule, short of serious harm.
+- `cry-repo`: three repo layouts.
+- cry-tools: `read_scan` and `crop_scan`, local OCR of scanned PDFs and photos.
+- Hook that reminds Claude which skill to load.
+- 31 learnings folded in with `cry-evolve` (PDF tables, guard checks, shared GPUs, porting baselines, apps, publishing a repo, LaTeX and Canva).
+
 ## 0.7.6
 
 - Added `cry-hust`: offline HUST timetable planner (search, ranking, pin, drag-to-swap, bulk paste, PNG and .ics export).

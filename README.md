@@ -11,16 +11,21 @@ cry-skill/
 │   └── cry/                      the cry plugin
 │       ├── .claude-plugin/       plugin manifest: name, version, author
 │       ├── skills/               one folder per skill: SKILL.md, optional references/ loaded on demand
-│       │   ├── cry-core/         rules for every task; references/: reports, servers, code review, visual style
+│       │   ├── cry-core/         rules for every task, and the table of which skill to load
+│       │   ├── cry-code/         code style, cleanup, tests; references/: code review
+│       │   ├── cry-repo/         project layout, README and repo Markdown; references/: layouts, publishing a repo
+│       │   ├── cry-server/       GPU servers, run commands, long jobs, teardown
 │       │   ├── cry-ml/           ML experiments, Kaggle and other competitions, GPU runs
-│       │   ├── cry-readme/       README writing and repo reorganisation
+│       │   ├── cry-research/     literature surveys, citations, writing, reviewing and submitting papers
+│       │   ├── cry-report/       project reports (Vietnamese Markdown) and course reports (LaTeX)
+│       │   ├── cry-visual/       slides, Canva, spreadsheets, charts, UI; references/: apps and dashboards
 │       │   ├── cry-study/        tutoring lessons in LaTeX
 │       │   ├── cry-subject/      course material, question banks, HTML quizzes, cheatsheets
 │       │   ├── cry-hust/         offline HUST timetable planner: SKILL.md opens app/ in the browser
 │       │   │   └── app/          index.html, style.css, core.js (parsing, search), app.js (UI), vendor/ (SheetJS)
 │       │   └── cry-evolve/       folds LEARNINGS.md into the skills, one approved group at a time
-│       ├── mcp/                  server.py: cry-tools (list_claude_projects, read_claude_file, debt_ledger, log_learning)
-│       ├── hooks/                hooks.json: RTK compression of Bash output
+│       ├── mcp/                  cry-tools: server.py (tools), scan.py and ocr.swift (OCR of scans and photos)
+│       ├── hooks/                hooks.json: RTK compression of Bash output; skill_reminder.py: which skill to load
 │       └── .mcp.json             MCP servers: cry-tools, markitdown, codebase-memory
 ├── .gitignore                    ignores LEARNINGS.md and OS and tool caches
 ├── CHANGELOG.md                  one entry per version pushed to GitHub
@@ -59,6 +64,11 @@ codebase-memory-mcp: download `codebase-memory-mcp-<os>-<arch>.tar.gz` from its 
 | codebase-memory | Indexes a repo into `~/.cache/codebase-memory-mcp/` and answers structure, caller and search queries instead of whole-file reads. Writes nothing into the repo. |
 | pyright-lsp | Go to definition, references and type errors without reading files. |
 | MarkItDown | Converts PDF, Word, PowerPoint, Excel and HTML to Markdown (`convert_to_markdown`), far smaller than reading pages as images. Started by `.mcp.json` with `uvx markitdown-mcp`; the first run downloads it. |
+| read_scan, crop_scan | Own tools in cry-tools. `read_scan` turns a scanned PDF or a photo into text on your machine, with the OCR built into macOS (needs the Xcode command line tools; the first call compiles a helper) or with `tesseract` elsewhere; PDFs also need `poppler`. `crop_scan` (macOS) cuts out one strip, so Claude looks at a formula or table and not at the whole page. Text is kept in `~/.cache/cry-tools/scans/`, delete it any time. |
+
+## Skill reminders
+
+Claude decides by itself when to open a skill and sometimes misses one. `hooks/skill_reminder.py` adds a short reminder at the start of a session (also after `/clear`, `/compact` and resume), and when a prompt mentions a skill's topic, such as "slide" or "server". The keywords are in `TOPICS`. It needs `python3`, and does nothing without it.
 
 ## Learnings inbox
 
@@ -93,7 +103,7 @@ The last file, chosen courses and settings stay in the browser for the next visi
 
 | Change | Where |
 |---|---|
-| New skill | `plugins/cry/skills/<name>/SKILL.md` |
+| New skill | `plugins/cry/skills/<name>/SKILL.md`, its keywords in `TOPICS` (`plugins/cry/hooks/skill_reminder.py`), a row in the skill table of `cry-core` |
 | New MCP tool | a function decorated with `@mcp.tool()` in `plugins/cry/mcp/server.py` |
 | Folders scanned by cry-tools | `CRY_SCAN_ROOTS` in `plugins/cry/.mcp.json`, several separated by `:` |
 
@@ -102,6 +112,8 @@ After any change: bump `version` in `plugins/cry/.claude-plugin/plugin.json`, up
 ## Credits
 
 - Code-style and review rules adapted from Ponytail (github.com/DietrichGebert/ponytail, MIT).
+- Several checks in `cry-research` were inspired by academic-research-skills (github.com/Imbad0202/academic-research-skills, CC BY-NC 4.0); no text was taken.
+- The three data stages in the `cry-repo` layouts come from Cookiecutter Data Science (github.com/drivendataorg/cookiecutter-data-science, MIT); its template is not used.
 - Bundled: SheetJS Community Edition (github.com/SheetJS/sheetjs, Apache-2.0) in `cry-hust/app/vendor/`, licence alongside it. The planner's feature set was inspired by tkb-hust (hungitb.github.io/tkb-hust); no code was taken.
 - Used as installed tools, not copied: RTK (github.com/rtk-ai/rtk, Apache-2.0 OSS edition), codebase-memory-mcp (github.com/DeusData/codebase-memory-mcp, MIT), pyright-lsp (github.com/anthropics/claude-plugins-official), MarkItDown (github.com/microsoft/markitdown, MIT).
 

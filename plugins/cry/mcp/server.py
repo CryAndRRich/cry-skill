@@ -9,6 +9,7 @@ import subprocess
 from datetime import datetime
 from pathlib import Path
 
+import scan
 from mcp.server.mcpserver import MCPServer
 
 mcp = MCPServer("cry-tools")
@@ -117,6 +118,32 @@ def log_learning(project: str, kind: str, text: str) -> str:
             handle.write("# Learnings\n\nCandidate rules from projects. Promote them with the cry-evolve skill.\n")
         handle.write(f"\n## {datetime.now().astimezone().date()} | {project} | {kind}\n\n{text.strip()}\n")
     return f"Logged to {inbox}"
+
+
+@mcp.tool()
+def read_scan(path: str, pages: str = "", positions: bool = False, keep: bool = True, force: bool = False) -> str:
+    """OCR a scanned PDF or a photo (Vietnamese and English) on this machine and return its text.
+
+    pages: "1-3,7", empty for all, at most 10 scanned pages per call. positions: prefix each line with its height
+    on the page in percent, for crop_scan. keep=False stores nothing on disk (identity documents). force: OCR pages
+    that already have a text layer.
+    """
+    try:
+        return scan.read(path, pages, positions, keep, force)
+    except scan.ScanError as error:
+        return f"Failed: {error}"
+
+
+@mcp.tool()
+def crop_scan(path: str, top: float, bottom: float, page: int = 1) -> str:
+    """Save one horizontal strip of a scan or photo as PNG and return its path, to look at a formula, table or figure.
+
+    top and bottom are percentages of the page height, as given by read_scan with positions=True.
+    """
+    try:
+        return scan.crop(path, top, bottom, page)
+    except scan.ScanError as error:
+        return f"Failed: {error}"
 
 
 if __name__ == "__main__":

@@ -12,8 +12,17 @@ All cry-core rules still apply (nothing heavy on the local Mac, the user picks t
 - V(N+1) is reserved for a real step in method and starts with a fresh survey (task, data, recent papers and foundation models, top results, lessons from V(N)). Bug fixes and small tuning are V(N).1, V(N).2.
 - Every submitted or scored file is a V-number. Never invent other labels. Diagnostic runs are "evaluate run 1, 2", not versions.
 
+## Method design
+
+- Baseline from a published method: rewrite it as project code, one module on the shared encoder, data and config. Keep its steps, constants and fallbacks, and record every deviation. Copy its repo in and wrap it only when it is too large to port, and only after asking.
+- Prove the port: run the original (a copy in a temporary folder outside the project, never inside `refs/`) and the port on identical inputs, covering every class or reference, and report the largest difference. If this needs a real model, it runs on a server or Kaggle.
+- Before calling a method new, at design time and not after the test run: list its steps next to the closest published method, port that method as a baseline, and measure each own component alone on development data. State which components are shared with prior work and what each remaining one gains, even when the gain is near zero.
+- Before training a model to replace a hand-written rule or pipeline step, measure the ceiling: on held-out development data, put the label's own value in place of that step's output and score the unchanged rest of the pipeline. If the ceiling adds nothing, or a simple label-free method already reaches it, do not train. A high ceiling is an upper bound, not a forecast: with few labelled samples the trained model can still lose.
+- For components not yet mastered (backbone, loss, unfamiliar pipeline), study open-source repos and papers first so there is a reference to compare against.
+
 ## Reporting a run
 
+- Never compare against numbers copied from other papers. Re-run baselines under the same protocol.
 - Lead with what the number means. Compare it with the previous version, the noise floor and the pre-run expectation (say whether the estimate landed). A gain inside the noise is reported as inside the noise.
 - Never end a report by recommending to stop. Close with what limits the score and the next V(N+1) direction. Push the main model; mention ablations or blends with old models only when the method is final or the user asks.
 

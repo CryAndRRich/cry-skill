@@ -1,4 +1,11 @@
-# Visual style: slides, spreadsheets, charts, UI
+---
+name: cry-visual
+description: The user's visual rules for slides, Canva, spreadsheets, charts, posters, UI, dashboards, Streamlit apps and public demos. Use before creating or editing any of them, and before the first Canva or Google Sheets tool call of a session ("làm slide", "sửa slide", "canva", "sheet", "vẽ biểu đồ", "dashboard").
+---
+
+# cry-visual
+
+All cry-core rules still apply. For dashboards, Streamlit apps, small deployments and public demos, also read references/apps.md.
 
 Colours, word limits and slide counts differ per project: take them from the project, the existing file or the user, never from a default.
 
@@ -21,10 +28,18 @@ Colours, word limits and slide counts differ per project: take them from the pro
 - With no template to follow: kicker 24, title 60, body 24, chart labels at least about 14; text boxes anchored middle; line spacing 1.2.
 - Figures pasted from a report onto a gradient background: redraw them with the tool's own shapes. Arrows: 90 degree elbows with rounded corners.
 - Course project decks: check every number against the report and the content against the grading guide and lectures; use the lecture terminology. Flag any value that had to be estimated.
+- Tables: body text at least about 22 pt on a 1920x1080 slide. When a table does not fit, drop low-value rows or tighten line spacing, never shrink the font. Size columns to their content and centre the table, never stretch it to the full width.
+- Merging or deleting slides: move the useful content of the removed slide into the kept slide or its caption, merge both slides' speaker notes and time ranges, renumber the page-number text on every later slide, and report the renumbering.
 
-## Canva (token use)
+## Canva
 
-Every Canva tool result stays in the conversation and is re-sent on each later turn, so keep results small.
+Editing API:
+
+- Font sizes: the API uses px, the editor shows pt (px = pt x 4/3). For an integer editor size, send pt x 4/3 (24 pt = 32 px). To match slides the user fixed by hand, read those slides first and copy their API values per role.
+- `add_text` without `font_ref` falls back to Canva's default font: always pass the deck font's `font_ref`, read from an existing text element.
+- Text spans cannot be underlined: mark emphasis with bold or colour and say so in the caption.
+
+Token use: every Canva tool result stays in the conversation and is re-sent on each later turn, so keep results small.
 
 - Overview of a design: `read-design` with `fields` `design_metadata` and `page_metadata` only. Then read `design_content` only for the pages being changed (`page_indices`). Never re-read the whole design.
 - Thumbnails: only of the pages just edited, once after the whole batch of edits, not after each operation. No thumbnails of the whole design unless the user asks.
