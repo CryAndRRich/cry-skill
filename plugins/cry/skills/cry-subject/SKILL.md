@@ -25,7 +25,7 @@ Ask once, in one message, for whatever the folder's README, `sources.json` or th
 ## Phase 1: read each source once
 
 - Read `quiz/question-bank/sources.json` first. Process only files that are new, whose sha256 changed, or whose status is `not_processed`.
-- Extract text with the markitdown MCP or `pdftotext`; OCR scans and photos with the `read_scan` tool; convert `.ppt/.doc/.docx` first. Save every extraction under `question-bank/extracted/` so nothing is extracted twice.
+- Extract text as cry-core section 5 says; OCR scans and photos with the `read_scan` tool; convert `.ppt/.doc` first. Save every extraction under `question-bank/extracted/` so nothing is extracted twice.
 - Record each processed file in `sources.json`: status, method, recency tier, number of questions taken, extracted-text path.
 
 ## Phase 2: build the bank

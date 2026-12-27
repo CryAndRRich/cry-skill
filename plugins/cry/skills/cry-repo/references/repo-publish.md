@@ -2,6 +2,11 @@
 
 Only when the user asks. Claude never commits, pushes or deletes remote branches.
 
+## Before cleaning
+
+- Check that every file path the code reads exists in git: a missing config can mean the README commands never worked.
+- Before deleting notebooks or archives, look inside for embedded source bundles, which may hold the only copy of a missing file, and recover it first.
+
 ## Clean history
 
 1. Check that the working branch is clean and pushed. List remote branches and pull requests.

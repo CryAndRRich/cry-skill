@@ -11,12 +11,6 @@
         "CRY_SCAN_ROOTS": "~/Desktop"
       }
     },
-    "markitdown": {
-      "command": "uvx",
-      "args": [
-        "markitdown-mcp"
-      ]
-    },
     "codebase-memory": {
       "command": "sh",
       "args": [

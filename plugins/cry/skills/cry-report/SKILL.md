@@ -12,6 +12,7 @@ Two kinds of report, with different rules. Section A applies to both.
 ## A. Every report
 
 - The reader receives only this one file. No local paths, no internal codes, no account of the process ("downloaded", "could not find"), no mention of tools or agents.
+- Read ../cry-core/references/writing.md before writing, and do its last read before handing over.
 - Go straight to conclusions. Each point lives in one place, never repeated. Do not add opinions or recommendations nobody asked for: say them in chat instead.
 - Keyboard characters only (Vietnamese letters with diacritics are fine): no em/en dashes, no "…", arrows, ≥, ×, Greek letters or emoji. Run a non-ASCII check before handing over.
 - Avoid ";" almost entirely. Use bullets only when the points are truly parallel, otherwise write a paragraph.

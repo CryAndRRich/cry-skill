@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "cry",
-      "description": "Personal working rules (cry-core, cry-code, cry-repo, cry-server, cry-ml, cry-research, cry-report, cry-visual, cry-study, cry-subject, cry-evolve), an offline HUST timetable planner (cry-hust), cry-tools MCP (cross-project CLAUDE.md lookup, shortcut debt ledger, learnings inbox, local OCR of scans and photos), MarkItDown and codebase-memory MCPs, and hooks: skill reminders, RTK for compact command output.",
+      "description": "Personal working rules (cry-core, cry-code, cry-repo, cry-server, cry-ml, cry-research, cry-report, cry-visual, cry-web, cry-study, cry-subject, cry-evolve), an offline HUST timetable planner (cry-hust), cry-tools MCP (cross-project CLAUDE.md lookup, shortcut debt ledger, learnings inbox, local OCR of scans and photos), codebase-memory MCP, and hooks: skill reminders, RTK for compact command output.",
       "source": "./plugins/cry",
       "category": "productivity"
     }

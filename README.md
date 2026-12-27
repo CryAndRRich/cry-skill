@@ -6,37 +6,41 @@
 
 ```
 cry-skill/
-├── .claude-plugin/               marketplace manifest (marketplace cryskill)
-├── plugins/                      plugins in this marketplace
+├── .claude-plugin/
+│   └── marketplace.json          marketplace manifest (marketplace cryskill)
+├── plugins/
 │   └── cry/                      the cry plugin
-│       ├── .claude-plugin/       plugin manifest: name, version, author
+│       ├── .claude-plugin/
+│       │   └── plugin.json       plugin manifest: name, version, author
 │       ├── skills/               one folder per skill: SKILL.md, optional references/ loaded on demand
-│       │   ├── cry-core/         rules for every task, and the table of which skill to load
-│       │   ├── cry-code/         code style, cleanup, tests; references/: code review
-│       │   ├── cry-repo/         project layout, README and repo Markdown; references/: layouts, publishing a repo
+│       │   ├── cry-core/         rules for every task, how to write for people, and the table of which skill to load
+│       │   ├── cry-code/         code style, cleanup, tests, code review
+│       │   ├── cry-repo/         project layout, README and repo Markdown, publishing a repo
 │       │   ├── cry-server/       GPU servers, run commands, long jobs, teardown
-│       │   ├── cry-ml/           ML experiments, Kaggle and other competitions, GPU runs
+│       │   ├── cry-ml/           ML experiments, version plans, Kaggle and other competitions
 │       │   ├── cry-research/     literature surveys, citations, writing, reviewing and submitting papers
 │       │   ├── cry-report/       project reports (Vietnamese Markdown) and course reports (LaTeX)
-│       │   ├── cry-visual/       slides, Canva, spreadsheets, charts, UI; references/: apps and dashboards
+│       │   ├── cry-visual/       slides, Canva, spreadsheets, charts, dashboards, Streamlit apps
+│       │   ├── cry-web/          websites and web apps: design, UX, front-end code, checks
 │       │   ├── cry-study/        tutoring lessons in LaTeX
 │       │   ├── cry-subject/      course material, question banks, HTML quizzes, cheatsheets
-│       │   ├── cry-hust/         offline HUST timetable planner: SKILL.md opens app/ in the browser
-│       │   │   └── app/          index.html, style.css, core.js (parsing, search), app.js (UI), vendor/ (SheetJS)
+│       │   ├── cry-hust/         offline HUST timetable planner; the web page is in app/
 │       │   └── cry-evolve/       folds LEARNINGS.md into the skills, one approved group at a time
-│       ├── mcp/                  cry-tools: server.py (tools), scan.py and ocr.swift (OCR of scans and photos)
-│       ├── hooks/                hooks.json: RTK compression of Bash output; skill_reminder.py: which skill to load
-│       └── .mcp.json             MCP servers: cry-tools, markitdown, codebase-memory
-├── .gitignore                    ignores LEARNINGS.md and OS and tool caches
+│       ├── mcp/
+│       │   ├── server.py         cry-tools: the MCP tools
+│       │   ├── scan.py           OCR of scanned PDFs and photos, page strips
+│       │   └── ocr.swift         helper for the OCR built into macOS
+│       ├── hooks/
+│       │   ├── hooks.json        which hooks run: skill reminders, RTK compression of Bash output
+│       │   └── skill_reminder.py tells Claude which skill to load
+│       └── .mcp.json             MCP servers: cry-tools, codebase-memory
 ├── CHANGELOG.md                  one entry per version pushed to GitHub
-├── LEARNINGS.md                  local only, git-ignored: the learnings inbox, created on first write
-├── LICENSE                       MIT
-└── README.md                     this file
+└── LICENSE                       MIT
 ```
 
 ## Install
 
-Clone the repo and add the marketplace from the local clone, not from the GitHub URL: the learnings inbox lives in the clone. Requires `uv` (runs `mcp/server.py` and `uvx markitdown-mcp`).
+Clone the repo and add the marketplace from the local clone, not from the GitHub URL: the learnings inbox lives in the clone. Requires `uv` (runs `mcp/server.py`). Reading documents uses `poppler` (PDF), `pandoc` (Word), LibreOffice (PowerPoint) and openpyxl (Excel) when they are installed.
 
 ```bash
 git clone https://github.com/CryAndRRich/cry-skill.git ~/cry-skill   # the clone the plugin reads from
@@ -48,7 +52,7 @@ In a Claude Code terminal session the same works as `/plugin marketplace add ~/c
 
 ## Token savers
 
-Third-party tools the plugin wires in. MarkItDown runs through `uv` with nothing else to install; the others are installed once per machine, each is optional and the plugin works without it.
+Third-party tools the plugin wires in. They are installed once per machine; each is optional and the plugin works without it.
 
 ```bash
 brew install rtk-ai/tap/rtk-oss                                 # RTK, Apache-2.0 edition: the plugin's Bash hook runs commands through it
@@ -63,7 +67,6 @@ codebase-memory-mcp: download `codebase-memory-mcp-<os>-<arch>.tar.gz` from its 
 | RTK | The hook in `hooks/hooks.json` rewrites known commands (`git status`, `pytest`, `ls`, ...) to `rtk ...`, which returns compact output. `rtk init -g` is not needed and nothing in `~/.claude/` changes; rtk may still print a "no hook installed" notice. Without `rtk` on PATH the hook does nothing. `rtk gain` shows the savings. |
 | codebase-memory | Indexes a repo into `~/.cache/codebase-memory-mcp/` and answers structure, caller and search queries instead of whole-file reads. Writes nothing into the repo. |
 | pyright-lsp | Go to definition, references and type errors without reading files. |
-| MarkItDown | Converts PDF, Word, PowerPoint, Excel and HTML to Markdown (`convert_to_markdown`), far smaller than reading pages as images. Started by `.mcp.json` with `uvx markitdown-mcp`; the first run downloads it. |
 | read_scan, crop_scan | Own tools in cry-tools. `read_scan` turns a scanned PDF or a photo into text on your machine, with the OCR built into macOS (needs the Xcode command line tools; the first call compiles a helper) or with `tesseract` elsewhere; PDFs also need `poppler`. `crop_scan` (macOS) cuts out one strip, so Claude looks at a formula or table and not at the whole page. Text is kept in `~/.cache/cry-tools/scans/`, delete it any time. |
 
 ## Skill reminders
@@ -114,8 +117,10 @@ After any change: bump `version` in `plugins/cry/.claude-plugin/plugin.json`, up
 - Code-style and review rules adapted from Ponytail (github.com/DietrichGebert/ponytail, MIT).
 - Several checks in `cry-research` were inspired by academic-research-skills (github.com/Imbad0202/academic-research-skills, CC BY-NC 4.0); no text was taken.
 - The three data stages in the `cry-repo` layouts come from Cookiecutter Data Science (github.com/drivendataorg/cookiecutter-data-science, MIT); its template is not used.
+- `cry-web` adapts rules from Anthropic's frontend-design skill (github.com/anthropics/skills, Apache-2.0), Vercel Web Interface Guidelines (github.com/vercel-labs/web-interface-guidelines, MIT) and React best practices (github.com/vercel-labs/agent-skills, MIT), Impeccable (github.com/pbakaus/impeccable, Apache-2.0), web-quality-skills (github.com/addyosmani/web-quality-skills, MIT) and Emil Kowalski's skills (github.com/emilkowalski/skills, MIT).
+- The habits to avoid in `cry-core/references/writing.md` and in `cry-web` were collected from Wikipedia's "Signs of AI writing" (en.wikipedia.org, CC BY-SA 4.0), Adrian Krebs's design-pattern count (adriankrebs.ch/blog/design-slop), "LLM UI Smells" (gist by birep, public domain) and FindSkill's list for Vietnamese (findskill.ai); rewritten, no text copied.
 - Bundled: SheetJS Community Edition (github.com/SheetJS/sheetjs, Apache-2.0) in `cry-hust/app/vendor/`, licence alongside it. The planner's feature set was inspired by tkb-hust (hungitb.github.io/tkb-hust); no code was taken.
-- Used as installed tools, not copied: RTK (github.com/rtk-ai/rtk, Apache-2.0 OSS edition), codebase-memory-mcp (github.com/DeusData/codebase-memory-mcp, MIT), pyright-lsp (github.com/anthropics/claude-plugins-official), MarkItDown (github.com/microsoft/markitdown, MIT).
+- Used as installed tools, not copied: RTK (github.com/rtk-ai/rtk, Apache-2.0 OSS edition), codebase-memory-mcp (github.com/DeusData/codebase-memory-mcp, MIT), pyright-lsp (github.com/anthropics/claude-plugins-official).
 
 ## License
 

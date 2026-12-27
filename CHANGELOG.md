@@ -2,6 +2,15 @@
 
 One entry per version pushed to GitHub, covering everything since the previous pushed version. One short line per change; details live in README and the skills.
 
+## 0.8.8
+
+- Added `cry-web`: planning, visual design, UX, engineering and checks for websites and web apps.
+- `cry-core`: new `references/writing.md`, how to write for people and avoid machine-sounding text; Vietnam time everywhere.
+- 40 learnings folded in with `cry-evolve`: version planning (`cry-ml/references/planning.md`), experiment design, shared GPUs, long jobs, slides and Canva.
+- `tests/` is now git-ignored in shared repos too, unless CI runs them; README trees go down to file level.
+- Removed the MarkItDown MCP: documents are read with `pdftotext`, `pandoc`, openpyxl and LibreOffice.
+- Skill reminder: more keywords, and messages from agents and the system no longer trigger it.
+
 ## 0.8.3
 
 - Split `cry-core` into `cry-code`, `cry-repo` (replaces `cry-readme`), `cry-server`, `cry-report` and `cry-visual`; `cry-core` keeps the safety rules and a table of which skill to load.

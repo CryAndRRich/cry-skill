@@ -1,6 +1,6 @@
 ---
 name: cry-visual
-description: The user's visual rules for slides, Canva, spreadsheets, charts, posters, UI, dashboards, Streamlit apps and public demos. Use before creating or editing any of them, and before the first Canva or Google Sheets tool call of a session ("làm slide", "sửa slide", "canva", "sheet", "vẽ biểu đồ", "dashboard").
+description: The user's visual rules for slides, Canva, spreadsheets, charts, posters, dashboards, Streamlit apps and public demos (websites and web apps: cry-web). Use before creating or editing any of them, and before the first Canva or Google Sheets tool call of a session ("làm slide", "sửa slide", "canva", "sheet", "vẽ biểu đồ", "dashboard").
 ---
 
 # cry-visual
@@ -24,8 +24,12 @@ Colours, word limits and slide counts differ per project: take them from the pro
 ## Slides
 
 - Bullets over paragraphs; a long bullet starts with a bold label ("Generator: ...").
+- Slide text and speaker notes follow ../cry-core/references/writing.md; bold labels on long bullets stay.
 - Short but with enough context to understand. Explanation that does not fit goes into speaker notes.
 - With no template to follow: kicker 24, title 60, body 24, chart labels at least about 14; text boxes anchored middle; line spacing 1.2.
+- Default font: Lato for all text, chart labels included. An existing template or a font the user or project names comes first. In Canva, find it with `search_fonts("lato")` and pass its `font_ref`. In matplotlib, register the Lato .ttf files with `font_manager`.
+- With no template to follow, no plain white background. Use one subtle gradient for the whole deck: a light colour in two opposite corners, almost white in the middle where the text is. Check that light panels and grey text still stand out on it, and lower the strength if they do not.
+- One language for the whole deck, appendix included. Never show an original and its translation side by side: keep only the slide language and use fewer slides. Never title a translation "word for word". When the original is needed as evidence, keep it in a separate file and name that file once on the slides.
 - Figures pasted from a report onto a gradient background: redraw them with the tool's own shapes. Arrows: 90 degree elbows with rounded corners.
 - Course project decks: check every number against the report and the content against the grading guide and lectures; use the lecture terminology. Flag any value that had to be estimated.
 - Tables: body text at least about 22 pt on a 1920x1080 slide. When a table does not fit, drop low-value rows or tighten line spacing, never shrink the font. Size columns to their content and centre the table, never stretch it to the full width.
@@ -38,6 +42,10 @@ Editing API:
 - Font sizes: the API uses px, the editor shows pt (px = pt x 4/3). For an integer editor size, send pt x 4/3 (24 pt = 32 px). To match slides the user fixed by hand, read those slides first and copy their API values per role.
 - `add_text` without `font_ref` falls back to Canva's default font: always pass the deck font's `font_ref`, read from an existing text element.
 - Text spans cannot be underlined: mark emphasis with bold or colour and say so in the caption.
+- `set_background` takes only a solid colour or an image. For a gradient, draw a 1920x1080 PNG locally, preview it under a few exported slides, upload it with `create-upload-url`, then set its `media_id` on every page in one call.
+- Arrowheads: `update_line_properties` on an existing line, end marker `triangle` in lowercase.
+- An `elbowed` line with rounded corners comes first. Only when it bends in the wrong place, draw two straight lines instead.
+- Overlap warnings for text on a panel are expected: check the thumbnail, then commit with `commit_despite_warnings`.
 
 Token use: every Canva tool result stays in the conversation and is re-sent on each later turn, so keep results small.
 

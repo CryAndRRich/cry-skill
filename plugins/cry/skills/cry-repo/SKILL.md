@@ -13,7 +13,8 @@ Defaults. A project's CLAUDE.md or a direct instruction from the user overrides 
 - Repo top level holds only what is needed: the package (`src/` or a named package), `notebooks/`, `scripts/`, `tests/`, `configs/`, `data/`, `weights/`, `requirements*`, `LICENSE`, `README.md`. Layouts for an ML or research repo, a data analysis with an app, and a web repo: references/layouts.md.
 - Trained weights go in `weights/`, never `checkpoints/`. Run outputs go in `results/` or `../output/<package>/<run>/`. No loose files at the repo root.
 - `.gitignore` grouped, one comment per reason. Always ignore data, weights, results and logs, `.env` (keep `.env.example`), secrets, venvs, caches, `.DS_Store`. Anchor at the root (`/data/`) so package subfolders named `data` are not swallowed.
-- `tests/` is git-ignored (never on GitHub) but goes to the servers so tests run there; copy it with the server sync, after the user confirms like any sync. Exception: a repo shared with other people, or whose CI runs the tests, keeps `tests/` in git.
+- `tests/` is git-ignored (never on GitHub), in shared group repos too, but goes to the servers so tests run there; copy it with the server sync, after the user confirms like any sync. Exception: a repo whose CI runs the tests keeps `tests/` in git.
+- When a folder becomes ignored, remove in the same change what a fresh clone can no longer use: its line in the README layout, its commands, and packages in requirements that only it needs.
 - Folder names: lowercase, no number prefixes (`eda/`, not `1_EDA/`). No empty folders. No nested folders with near-identical names.
 - `notebooks/` holds only `.ipynb`. A repo has exactly one `README.md`, at the root (no per-package READMEs); other Markdown files are allowed.
 - CLAUDE.md, memory and anything Claude-related live in the parent folder, never inside a code repo.
@@ -28,11 +29,12 @@ Defaults. A project's CLAUDE.md or a direct instruction from the user overrides 
 - Language: English for public repos and repos tied to a paper. Vietnamese is allowed for internal repos. Code and identifiers are always English.
 - Section order: lead, data and layout, setup and run, one section per module or result, data rules and limitations, License.
 - License is the last section, one line: "MIT, see `LICENSE`." Add one sentence on the data licence when data is involved.
-- Layout: a fenced tree drawn with `├──`, `└──` and `│`, rooted at the repo name, folders ending in `/`. Give entries an aligned one-line comment saying their role where it helps; an entry without one is fine. These box characters are the only typographic non-ASCII allowed in the file; the ASCII rule and its check command are in `cry-code`.
+- Layout: a fenced tree drawn with `├──`, `└──` and `│`, rooted at the repo name, folders ending in `/`. Go down to file level, at most 4 levels below the root, with an aligned one-line role for each entry. When the files of a folder have similar names or repeat from folder to folder, stop at the folder above. Leave out `.gitignore`, the README itself, empty `__init__.py` files and git-ignored folders. Compare the tree with `git ls-files` before handing over. These box characters are the only typographic non-ASCII allowed in the file; the ASCII rule and its check command are in `cry-code`.
 - Commands: one ```bash block, one command per line, each with an inline `#` comment saying what it does or where its output goes. Before it, state the Python version and "run from the repo root".
 - Say what is not in git (data, results, weights, secrets, tests), where it lives and how to get it.
 - Tables over prose for mappings and results. Real numbers from actual runs, never invented, with dates. No padding sections, no reference list, no Citation or BibTeX section.
 - Length follows scope: about 10 lines for a small repo, a full manual for a large one.
+- Public course-project repo: the H1 is a descriptive title, not the bare repo name. No member table, student IDs or supervisor. No sentences listing what is not in git or which code is missing; a step that downloads data goes in the commands block.
 - Describe the current state only, no changelog. A change that alters layout, commands or results updates the README in the same change.
 
 ## Reorganising a repo

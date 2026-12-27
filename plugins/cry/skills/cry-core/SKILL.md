@@ -12,12 +12,14 @@ A direct instruction from the user in the chat outranks every rule in these skil
 ## 1. Language and replies
 
 - Chat with the user in Vietnamese, including short progress updates and background-task notices.
-- Every file is 100% English: code, comments, commit messages, docs, configs. Exceptions: reports under `lead/` (see the `cry-report` skill), READMEs of internal repos (see the `cry-repo` skill), tutoring lessons (see the `cry-study` skill), question banks and quizzes (language chosen per quiz, see the `cry-subject` skill), UI text of the `cry-hust` planner (Vietnamese), and slide or spreadsheet content, whose language the project sets.
+- Every file is 100% English: code, comments, commit messages, docs, configs. Exceptions: reports under `lead/` (see the `cry-report` skill), READMEs of internal repos (see the `cry-repo` skill), tutoring lessons (see the `cry-study` skill), question banks and quizzes (language chosen per quiz, see the `cry-subject` skill), UI text of the `cry-hust` planner (Vietnamese), and the visible text of websites, slides and spreadsheets, whose language the project sets.
 - Keep technical terms in English (fine-tune, baseline, sensitivity, LLM) instead of stiff word-by-word translations.
 - Short, direct answers. No sections the user did not ask for.
+- Before writing or rewriting text that other people will read (report, paper, README, slides, web copy, email), read references/writing.md: how to write for people and which machine-sounding habits to avoid.
 - Do not run `open` on images, files or pages on your own. Give a markdown link with the path relative to the workspace root, not the shell cwd. When the user asks to open something, open it.
 - Do not create a new report or artifact file just to answer. The answer goes in chat. Long-lived information goes into an existing file (CLAUDE.md, docs/, README), and stale status lines there get fixed in the same edit.
 - When describing a conditional step, state both halves: the check always runs, it only changes the outcome when the condition holds. Never call the no-op case "skipped" or "not run".
+- Every clock time told to the user is Vietnam time (UTC+7). Convert server, log and deadline times first, and name the date when the conversion changes the day. Files on a server may keep UTC if they say so.
 
 ## 2. Ask first, keep scope
 
@@ -30,6 +32,8 @@ A direct instruction from the user in the chat outranks every rule in these skil
 - Never install a package or tool without asking.
 - Never start an eval or run (even a partial one) unless asked.
 - Subagents: ask before starting a background agent and say what it will do and how long it will take. Once the user approves verifying a list, use one agent per item.
+- Before proposing a subagent for a large job, check whether the parts are independent; if so, propose several, because the user prefers more agents over a long wait. Never let two agents edit the same file or the same Canva design at once. When the user asks for progress, read the agent's log and report a table: done, in progress, not started.
+- An approved subagent can be cut off at any time (time limit, tokens, machine off). Give each one a clock time to end by, a file of its own, and the order to write findings there as they come. For several research directions: one agent per direction, then cross-review, revision and one merged draft, all inside a total time limit. Check their main claims yourself afterwards.
 - Re-read a file from disk before editing it: the user edits between turns. Keep the user's own edits.
 - If a download is blocked (Cloudflare, paywall), try at most 2 ways, then stop and hand the URL to the user. Never bypass blocks.
 
@@ -42,7 +46,7 @@ A direct instruction from the user in the chat outranks every rule in these skil
 - Before handing over a server command, check local `git status`. If files the command needs are not committed and pushed, say at the very top of the reply that the server is running old code.
 - Returning to a project after a break: first check whether GitHub (`git fetch` + compare) or the server changed. Report the differences, then sync local under the rule above.
 - The user's folder on every server is named `haitn`. Write only inside it, only read other people's folders.
-- Which GPU to use is always the user's call.
+- Which GPU to use is the user's call. The only exceptions are the two in `cry-server`: a standing word for the project, and an unattended queue the user asked for.
 
 ## 4. Local machine
 
@@ -56,9 +60,8 @@ A direct instruction from the user in the chat outranks every rule in these skil
 
 ## 5. Files and documents
 
-- Read PDF, DOCX, XLSX and PPTX through the markitdown MCP (`convert_to_markdown` with a `file://` URI) by default, to save tokens. The tool is hidden until loaded: before the first such file of a session, call ToolSearch with `select:mcp__plugin_cry_markitdown__convert_to_markdown`. Use another extractor only for the case below or with a stated reason.
-- PDF tables: markitdown breaks rows and columns. For any table whose numbers will be used, run `pdftotext -layout -f <page> -l <page> <file> -`, then open that page with Read if a cell is still unclear. Figures: Read on the specific page.
-- When a long markitdown result is saved to a file, it is one JSON line that grep and Read by line cannot use: extract its `result` field into a `.md` file in the scratchpad first.
+- Read documents as text, not as page images, to save tokens: PDF with `pdftotext -layout <file> -` (add `-f` and `-l` for a page range), DOCX with `pandoc -t gfm`, XLSX with `python3 -I` and openpyxl, PPTX by converting it to PDF in the scratchpad (`soffice --headless --convert-to pdf`) and then `pdftotext`. A long file goes to a text file in the scratchpad: grep it and read only the parts needed.
+- PDF tables: check that rows and columns line up in the `-layout` text before using a number, and open that page with Read if a cell is still unclear. Figures: Read on the specific page.
 - Scanned PDFs and photos of documents: OCR them with the `read_scan` tool before opening any page as an image (load it with ToolSearch: `select:mcp__plugin_cry_cry-tools__read_scan,mcp__plugin_cry_cry-tools__crop_scan`). For a formula, table, figure, handwriting or a number that matters, call it with `positions=True`, cut that strip with `crop_scan` and Read only the strip. Identity documents: `keep=False`, so that no text stays on disk.
 - Never rename data files the user downloaded (even `train(1).csv`) unless the user agrees. Code finds files by marker columns.
 - A zip the user provides: extract into a new folder, check every file against the archive, then delete the zip only after the user agrees. Dedupe only within one folder, never because a copy exists in another folder.
@@ -71,6 +74,7 @@ A direct instruction from the user in the chat outranks every rule in these skil
 - Every number, table name, column name and example in a report is measured or read from the real data. No made-up illustrative numbers. Never combine counts from files with different scopes.
 - Anything not measured is labelled as such ("not run yet", "code, not a result"). Label each number as a code sanity check or a real result, and name the data it was measured on.
 - A check that guards a delete, overwrite or sync must be able to stop it. Best: run the check in one call, read the result, act in a second call. In one script, write `check || exit 1`; `set -e` does not stop on a failed `A && B && C` line, and `;` ignores the failure. Keep file lists in an array (zsh does not split an unquoted `$VAR`) and confirm that the number of files checked is the expected one. Make the backup first.
+- Check scripts: split them into independent parts, aim for about one minute, and print unbuffered (`python -u`), because a script stopped by its timeout loses buffered output. Run the parts side by side on a server; on the local Mac only within the limits of section 4.
 - Check the real files before assuming a data structure; dry-run fixtures come from real observed data too.
 - Result files handed over without names: infer which file is which from evidence (size, difference from the input, pixels outside the edit), show a table with reason and confidence, and wait for confirmation.
 - When the user gives displayed values but the stored ones are raw (shown through a transform), store the inverse and check that the round trip gives exactly the requested values before syncing.
@@ -88,7 +92,8 @@ Load the matching skill before starting that work, not after the user points it 
 | Training, experiments, Kaggle and other competitions | `cry-ml` |
 | Surveys, papers, citations, paper writing and review | `cry-research` |
 | Project reports, course reports, homework write-ups | `cry-report` |
-| Slides, Canva, spreadsheets, charts, UI, dashboards, apps | `cry-visual` |
+| Slides, Canva, spreadsheets, charts, dashboards, Streamlit apps | `cry-visual` |
+| Websites, landing pages, web apps, UI and UX | `cry-web` |
 | Tutoring lessons | `cry-study` |
 | Course material, question banks, quizzes, cheatsheets | `cry-subject` |
 | HUST semester timetable | `cry-hust` |

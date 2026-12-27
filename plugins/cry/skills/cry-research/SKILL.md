@@ -13,7 +13,7 @@ Several checks here were inspired by academic-research-skills (Imbad0202, CC BY-
 
 - Every source behind a decision is downloaded and read in full. Abstracts and search snippets only screen.
 - Focus on the last two years before the survey date (write the date down). Prefer method papers; skip papers that only introduce or benchmark a foundation model. Prefer conference papers; arXiv is fine when the idea is strong.
-- Download PDFs and clone repos (shallow, read-only), at most 15 PDFs and 15 repos per round. Read PDFs as cry-core section 5 says (markitdown for text, `pdftotext -layout` for tables). Record how deeply each source was read (full text, sections, abstract). Retry a failed download at most twice.
+- Download PDFs and clone repos (shallow, read-only), at most 15 PDFs and 15 repos per round. Read PDFs as cry-core section 5 says. Record how deeply each source was read (full text, sections, abstract). Retry a failed download at most twice.
 - Record a reference repo (URL, commit, license) and the paper for every candidate method.
 - For every method ask: does it really do what it claims, where are labels used, is the protocol comparable.
 - Name reference files `<year>_<ShortName>_<venue>.pdf` and list each one in an index file.
@@ -52,7 +52,7 @@ Several checks here were inspired by academic-research-skills (Imbad0202, CC BY-
 - Title: offer 3 to 5 candidates. Key concept first, about 15 words at most, no "A study of", no claim stronger than the results.
 - The verb matches the evidence: "is consistent with", "is associated with", "predicts", "improves", "causes" are different claims. When editing, never move a claim up or down this scale, and never drop a hedge, a scope or a negative result, without showing the old and new sentence to the user.
 - One term per concept through the whole paper. Define each abbreviation once at first use, separately in the abstract and in the body.
-- Cut filler: "delve", "leverage", "pivotal", "crucial", "comprehensive", "cutting-edge", "it is worth noting that". Keep "robust" only for measured robustness.
+- Follow ../cry-core/references/writing.md. Also cut "comprehensive", "cutting-edge" and "it is worth noting that". Keep "robust" only for measured robustness.
 - A paragraph that would fit unchanged in any other paper on the topic gets tied to this one or cut.
 - Limitations are real ones, each with its effect on the claims.
 

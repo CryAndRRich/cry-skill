@@ -113,7 +113,7 @@ def read(path: str, pages: str = "", positions: bool = False, keep: bool = True,
         texted = [page for page in wanted if _has_text(target, page)]
         wanted = [page for page in wanted if page not in texted]
         if texted:
-            notes.append(f"Pages {texted} already have a text layer: read them with markitdown or pdftotext -layout.")
+            notes.append(f"Pages {texted} already have a text layer: read them with pdftotext -layout.")
         if not wanted:
             return "\n".join(notes)
     wanted, later = wanted[:MAX_PAGES], wanted[MAX_PAGES:]
