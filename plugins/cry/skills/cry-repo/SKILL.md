@@ -34,6 +34,7 @@ Defaults. A project's CLAUDE.md or a direct instruction from the user overrides 
 - Say what is not in git (data, results, weights, secrets, tests), where it lives and how to get it.
 - Tables over prose for mappings and results. Real numbers from actual runs, never invented, with dates. No padding sections, no reference list, no Citation or BibTeX section.
 - Length follows scope: about 10 lines for a small repo, a full manual for a large one.
+- Prose: full ordinary sentences, one paragraph per line with no hard wraps. No "we" or "our" when the project has one author. Give the reason for a requirement, and state a tested environment as a fact, not an obligation ("tested on Linux", not "you need Linux").
 - Public course-project repo: the H1 is a descriptive title, not the bare repo name. No member table, student IDs or supervisor. No sentences listing what is not in git or which code is missing; a step that downloads data goes in the commands block.
 - Describe the current state only, no changelog. A change that alters layout, commands or results updates the README in the same change.
 

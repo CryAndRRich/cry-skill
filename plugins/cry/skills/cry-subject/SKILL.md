@@ -31,7 +31,7 @@ Ask once, in one message, for whatever the folder's README, `sources.json` or th
 ## Phase 2: build the bank
 
 - Files: `questions.json` (ready pool), `candidates.json` (duplicates, out-of-scope items with the reason, items with a todo), `quizzes.json` (question ids used by each quiz).
-- Each question: stable id per chapter, `chapter`, `type`, unique `concept` slug, `tier`, `stem`, `options`, `answer`, `explanation`, optional `figure_svg`, `sources` (file and question number), `key_status`.
+- Each question: stable id per chapter, `chapter`, `type`, unique `concept` slug, `tier`, `stem`, `options`, `answer`, `explanation`, optional `figure_svg`, optional `section` (study page only), `sources` (file and question number), `key_status`.
 - Recency tiers: A = current lecturer's slides and exams of about the last 3 years; B = older dated exams; C = undated or old. A question takes the tier of its newest source; per concept keep the newest version.
 - Syllabus filter: keep only concepts in the current slides and the exam chapters; others go to `candidates.json` skipped, with the reason.
 - Deduplicate against the whole bank, exact and conceptual, by `concept`. Keep the clearest, most recent version.
@@ -44,6 +44,7 @@ Ask once, in one message, for whatever the folder's README, `sources.json` or th
 
 - Generate with the bank's script and HTML template; never hand-write a new quiz file. If the course has none yet, build both once, following references/quiz-html.md.
 - Selection: unused questions first, then newest tier, spread across the scope's chapters. Options: chapters, count, one question per concept, seed.
+- Offer the two-tab study page (references/quiz-html.md) when the user wants to read and practise at the same time, for example labs that each have their own theory.
 - Output goes to `quiz/quizzes/` and is recorded in `quizzes.json`.
 
 ## Phase 4: report

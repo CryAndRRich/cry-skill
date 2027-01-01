@@ -18,14 +18,15 @@ cry-skill/
 │       │   ├── cry-repo/         project layout, README and repo Markdown, publishing a repo
 │       │   ├── cry-server/       GPU servers, run commands, long jobs, teardown
 │       │   ├── cry-ml/           ML experiments, version plans, Kaggle and other competitions
-│       │   ├── cry-research/     literature surveys, citations, writing, reviewing and submitting papers
+│       │   ├── cry-research/     grilling plans, literature surveys, citations, writing, reviewing and submitting papers
 │       │   ├── cry-report/       project reports (Vietnamese Markdown) and course reports (LaTeX)
 │       │   ├── cry-visual/       slides, Canva, spreadsheets, charts, dashboards, Streamlit apps
 │       │   ├── cry-web/          websites and web apps: design, UX, front-end code, checks
 │       │   ├── cry-study/        tutoring lessons in LaTeX
 │       │   ├── cry-subject/      course material, question banks, HTML quizzes, cheatsheets
 │       │   ├── cry-hust/         offline HUST timetable planner; the web page is in app/
-│       │   └── cry-evolve/       folds LEARNINGS.md into the skills, one approved group at a time
+│       │   ├── cry-agent/        splitting work across subagents, fresh-eyes (goldfish) review, hand-off
+│       │   └── cry-evolve/       folds LEARNINGS.md into the skills, mines old conversations, audits the skills
 │       ├── mcp/
 │       │   ├── server.py         cry-tools: the MCP tools
 │       │   ├── scan.py           OCR of scanned PDFs and photos, page strips
@@ -81,6 +82,8 @@ Each user grows their own copy of the skills:
 2. Now and then, open Claude Code in the clone and say "cập nhật skill" or "update skills from learnings". The `cry-evolve` skill walks through the entries one group at a time and writes only what is approved.
 3. Update the marketplace (`claude plugin marketplace update cryskill`) so every session picks up the new rules.
 
+At the end of a session, "reflect" makes Claude list the corrections it got and log only the ones you pick. To find rules that were never logged, say "ruminate" (mines past conversations); to check the skills themselves, say "audit skill".
+
 If the clone is not found automatically, set `CRY_REPO` to its path in `plugins/cry/.mcp.json`.
 
 ## HUST timetable planner (cry-hust)
@@ -114,6 +117,10 @@ After any change: bump `version` in `plugins/cry/.claude-plugin/plugin.json`, up
 
 ## Credits
 
+- The fresh-eyes review in `cry-agent` is adapted from the Elephant-Goldfish Model (github.com/google/elephant-goldfish-model, Apache-2.0); rewritten, no text copied.
+- The rules for reading the web in `cry-core/references/web-reading.md` are adapted from Agent Reach (github.com/Panniantong/Agent-Reach, MIT); the tool itself is not used.
+- The grilling rounds in `cry-research` are adapted from grill-me (github.com/mattpocock/skills, MIT); rewritten, no text copied.
+- Reflecting, mining old conversations and auditing the skills (`cry-core`, `cry-evolve`), and the delegation rules in `cry-agent`, adapt ideas from brainmaxxing (github.com/poteto/brainmaxxing, MIT); rewritten, no text copied.
 - Code-style and review rules adapted from Ponytail (github.com/DietrichGebert/ponytail, MIT).
 - Several checks in `cry-research` were inspired by academic-research-skills (github.com/Imbad0202/academic-research-skills, CC BY-NC 4.0); no text was taken.
 - The three data stages in the `cry-repo` layouts come from Cookiecutter Data Science (github.com/drivendataorg/cookiecutter-data-science, MIT); its template is not used.

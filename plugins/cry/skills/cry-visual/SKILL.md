@@ -19,7 +19,8 @@ Colours, word limits and slide counts differ per project: take them from the pro
 - Separator lines must be clearly visible. Remove decoration that carries no meaning.
 - Colour to show grouping: one colour per group, the same colour for that group in every table.
 - Case: capitalise only the first letter and proper names; a main title may be all caps. Bold only titles, group names, key columns and totals. No italics.
-- Editing an existing file: keep its template, fonts and sizes, and keep every manual change the user made.
+- Editing an existing file: keep its template, fonts and sizes.
+- Style of a character or illustration: when the user is unsure or dislikes the current one, render several clearly different, numbered styles side by side in one image, let them pick, then adjust the picked one. This settles faster than reworking one version from descriptions.
 
 ## Slides
 
@@ -37,31 +38,13 @@ Colours, word limits and slide counts differ per project: take them from the pro
 
 ## Canva
 
-Editing API:
-
-- Font sizes: the API uses px, the editor shows pt (px = pt x 4/3). For an integer editor size, send pt x 4/3 (24 pt = 32 px). To match slides the user fixed by hand, read those slides first and copy their API values per role.
-- `add_text` without `font_ref` falls back to Canva's default font: always pass the deck font's `font_ref`, read from an existing text element.
-- Text spans cannot be underlined: mark emphasis with bold or colour and say so in the caption.
-- `set_background` takes only a solid colour or an image. For a gradient, draw a 1920x1080 PNG locally, preview it under a few exported slides, upload it with `create-upload-url`, then set its `media_id` on every page in one call.
-- Arrowheads: `update_line_properties` on an existing line, end marker `triangle` in lowercase.
-- An `elbowed` line with rounded corners comes first. Only when it bends in the wrong place, draw two straight lines instead.
-- Overlap warnings for text on a panel are expected: check the thumbnail, then commit with `commit_despite_warnings`.
-
-Token use: every Canva tool result stays in the conversation and is re-sent on each later turn, so keep results small.
-
-- Overview of a design: `read-design` with `fields` `design_metadata` and `page_metadata` only. Then read `design_content` only for the pages being changed (`page_indices`). Never re-read the whole design.
-- Thumbnails: only of the pages just edited, once after the whole batch of edits, not after each operation. No thumbnails of the whole design unless the user asks.
-- One editing transaction per task: open it once (its `code_guide` is long), put every operation on a page into one `edit-design-v2` call, commit once at the end.
-- Draft all text in chat first and let the user approve it, then apply it in one pass. No trial-and-error rounds in Canva.
-- Large edits (many pages) go to a subagent, so Canva results stay in its context and the main chat gets a summary. Ask before starting it, as for any background subagent.
-- After finishing a design, suggest `/compact` or a new session before moving to other work.
+Before the first Canva tool call of a session, read references/canva.md (editing API quirks and how to keep token use low).
 
 ## Spreadsheets
 
 - Hide default gridlines. Outer border medium, inner lines thin and light, header row with a heavier line above and below. After reordering rows, clear all borders in the table and redraw them, so no stale lines remain.
-- Thin separator rows between groups; merge the group-name cell; order groups by when they are used; merge identical items into one row.
+- Thin separator rows between groups; merge the group-name cell; merge identical items into one row.
 - Main table centred. Summary table: labels left, numbers right.
-- The unit column holds a short unit only (bottle, pack, box); size, pack count and brand go in Notes.
 - Formulas: one form per column (`=D*E`), no constants hidden in formulas (a discount is its own cell or column), parameters such as rates and budget in their own cell. Summary totals stay correct when rows are added (range found by group name, not a fixed range).
 - No extra columns or summary tables the user did not ask for.
 - Reference sheets are read-only. When the user asks for an answer in chat, do not edit the sheet yet.

@@ -19,6 +19,7 @@
 - Loading: nothing under about 0.3 s, then a skeleton or a spinner that keeps the layout still. Over 10 s, show progress and allow cancelling.
 - Destructive actions offer undo; when undo is impossible, ask first and name what will be lost.
 - Filters, tabs, search and page number live in the URL, so reload, back and sharing a link work.
+- An element meant to be on every page (mascot, player, floating button): before coding, list every page and every dialog, drawer and overlay state, and test it in each. A native modal `<dialog>` is drawn above the whole page, so move the element into the open dialog and back when it closes. Also test with reduced motion, and at phone size once the phone step has started.
 
 ## Forms
 

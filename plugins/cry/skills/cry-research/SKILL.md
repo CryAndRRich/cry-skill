@@ -9,6 +9,19 @@ All cry-core rules still apply. Experiments and training runs also follow `cry-m
 
 Several checks here were inspired by academic-research-skills (Imbad0202, CC BY-NC 4.0); the text is our own.
 
+## Grilling every plan, survey and proposal
+
+Adapted from grill-me (mattpocock/skills, MIT). Every plan, survey and proposal goes through grilling rounds with the user before it counts as final.
+
+- When: before a survey, to settle the question, period, sources and depth; after drafting a plan, survey or proposal, to check it and close what is open; then revise and present the final version.
+- Treat the work as a tree of decisions: each decision opens the ones that depend on it. A round asks every question whose prerequisites are already settled, all at once. A question that depends on another question still open in the same round waits for a later round.
+- Each question: a number, a short title, the options, and a recommended answer, worded so that "ok" accepts it. Questions are in Vietnamese. Wait for the answers before the next round.
+- Facts are your job, decisions are the user's. Before a round, look up everything the project can answer (files, code, configs, docs, earlier results, the papers already read), and never ask the user for it. Use subagents only under the `cry-agent` rules, and do not ask a round while lookups are still running.
+- Also grill the draft itself: every assumption without evidence, every step without a pass mark or an expected result, and every part that repeats an idea already tested (grep the docs) becomes a question.
+- No cap on the number of questions, but every question must change the plan. The user can stop at any time and keep the current state.
+- Done when no branch is open, every fact has been looked up, and nothing is silently assumed (not parked in a "to verify" list). Then revise the draft, list what changed against the draft, and wait for approval before any work starts.
+- For a large plan, offer a goldfish review (`cry-agent`) after grilling, not instead of it.
+
 ## Reading and surveys
 
 - Every source behind a decision is downloaded and read in full. Abstracts and search snippets only screen.
@@ -19,6 +32,7 @@ Several checks here were inspired by academic-research-skills (Imbad0202, CC BY-
 - Name reference files `<year>_<ShortName>_<venue>.pdf` and list each one in an index file.
 - Reading note per paper: claim, method, data, main numbers, code link, and how much was read. A weakness names the design choice and when it would distort the result, marked "stated by the authors" (with the section) or "our inference". Only the abstract read: list no weaknesses.
 - Before writing a survey, build a papers x themes table (supports, contradicts, not covered). Write by theme, and show contradictions instead of averaging them away.
+- A survey large enough to split across agents follows `cry-agent`.
 - Never write "no one has studied X". Say which databases, period and search terms were used, and what they returned.
 
 ## Citations
@@ -43,37 +57,6 @@ Several checks here were inspired by academic-research-skills (Imbad0202, CC BY-
 - Before writing starts, ask once: knowing these results, would we still choose this question and method? If not, tell the user before drafting.
 - Report these checks in chat as ok, suspect or cannot tell, each with its evidence. "Cannot tell" never counts as ok.
 
-## Writing a paper
+## Papers
 
-- The venue's template, page limit and anonymity rules come first. Otherwise follow `cry-report`: section A, and the LaTeX conventions and checks of section C. Unlike a course report, a paper may cite an arXiv preprint when no published version exists.
-- Agree on an outline first: one sentence per section saying what it must prove. Then write method and results, then introduction, and the abstract last.
-- Introduction: why the problem matters now; what exactly is missing, backed by the survey; what this paper does about that same gap. A gap about speed answered by a method for accuracy is a mismatch. Each listed contribution points to the section or table that proves it.
-- Abstract: problem, approach, main result with its number, what it means. Every number matches the tables.
-- Title: offer 3 to 5 candidates. Key concept first, about 15 words at most, no "A study of", no claim stronger than the results.
-- The verb matches the evidence: "is consistent with", "is associated with", "predicts", "improves", "causes" are different claims. When editing, never move a claim up or down this scale, and never drop a hedge, a scope or a negative result, without showing the old and new sentence to the user.
-- One term per concept through the whole paper. Define each abbreviation once at first use, separately in the abstract and in the body.
-- Follow ../cry-core/references/writing.md. Also cut "comprehensive", "cutting-edge" and "it is worth noting that". Keep "robust" only for measured robustness.
-- A paragraph that would fit unchanged in any other paper on the topic gets tied to this one or cut.
-- Limitations are real ones, each with its effect on the claims.
-
-## Reviewing a paper
-
-- Only when asked; report findings, change nothing. Read the PDF as a reviewer who has nothing else.
-- Order: the contribution in one sentence (known before, known after); whether the evidence supports each claim; method, baselines and missing related work; writing last. Open with the single most serious problem.
-- Each finding: place in the paper, the problem, what a reviewer would conclude, the smallest fix, and its cost (text only, new analysis of existing runs, new run). Group them as in a `cry-code` review: Phải sửa, Nên sửa, Tuỳ chọn.
-- No findings or praise invented to fill a list. Never predict an acceptance score.
-- A manuscript the user reviews for a venue is confidential: check that venue's policy on AI tools before opening it.
-
-## Answering reviewers
-
-- Split the reviews into numbered points (R1.1, R1.2, ...) and skip none. Show a table: point, type (misreading, text fix, new analysis, new run), proposed answer, cost. Write replies only after the user approves it. Points raised by several reviewers come first.
-- A reply quotes the point, answers it in the first sentence, gives the evidence, and says where the paper changed.
-- Disagree with a reason and evidence. If a reviewer misread something, also make that passage clearer.
-- Never claim or promise an experiment without the user's approval. New numbers follow the tracing rules above.
-- Before sending: respect the length limit and anonymity, and check that every change promised is really in the PDF.
-
-## Before submitting
-
-- Read the venue's current author page and note the date read. Check page limit, required sections and checklists, and anonymity (names, acknowledgements, repo links, PDF metadata, self-citations written as "our previous work").
-- Tell the user exactly what the venue requires on disclosing AI use. Never leave it out silently.
-- The user submits; Claude never does.
+Before writing, reviewing, revising or submitting a paper, or answering reviewers, read references/paper.md.

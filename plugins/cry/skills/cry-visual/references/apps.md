@@ -9,7 +9,7 @@
 ## Streamlit
 
 - Light and dark: use the built-in theme menu (Settings), not a custom theme. Pick the chart palette from `st.context.theme.type` so charts stay readable in both, and say in the sidebar where the switch is.
-- Test every page with `AppTest` before handing over, and again after changing a widget. In Streamlit 1.50 `st.segmented_control` breaks AppTest after a rerun: use `st.radio(horizontal=True)`, and recheck on newer versions.
+- Test every page with `AppTest` before handing over, and again after changing a widget.
 
 ## Small free instances (for example 512 MB RAM)
 

@@ -1,5 +1,7 @@
 # Planning a version
 
+A version plan goes through the grilling rounds in `cry-research` before its audit.
+
 ## Scope and wording
 
 - A version is complete only when every step of its approved plan has run. While steps are open, say "part A is done, steps X to Y are open", never "the most complete version", even if a file was already built. Finish the open steps before the next version starts; ideas for the next version are only noted.

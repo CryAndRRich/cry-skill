@@ -14,13 +14,13 @@ Two kinds of report, with different rules. Section A applies to both.
 - The reader receives only this one file. No local paths, no internal codes, no account of the process ("downloaded", "could not find"), no mention of tools or agents.
 - Read ../cry-core/references/writing.md before writing, and do its last read before handing over.
 - Go straight to conclusions. Each point lives in one place, never repeated. Do not add opinions or recommendations nobody asked for: say them in chat instead.
-- Keyboard characters only (Vietnamese letters with diacritics are fine): no em/en dashes, no "…", arrows, ≥, ×, Greek letters or emoji. Run a non-ASCII check before handing over.
+- Keyboard characters only (Vietnamese letters with diacritics are fine): no em/en dashes, no "…", arrows, ≥, ×, Greek letters or emoji. Run the non-ASCII check from `cry-code` (Vietnamese letters excepted) before handing over.
 - Avoid ";" almost entirely. Use bullets only when the points are truly parallel, otherwise write a paragraph.
 - Explain each term or metric where it first appears. No vague words. Cite authors as "Fung et al. 2019".
 - Before a large rewrite, propose a top-down outline (big parts, then sub-points) and wait for approval.
-- When asked to fix wording, change words only: never add sentences or restore sentences the user deleted. Keep the user's own wording and layout choices.
+- When asked to fix wording, change words only and add no sentences. Keep the user's own wording and layout choices.
 - Figures: refine the version the user picked, never redesign. Orthogonal arrows with rounded corners, no overlapping text, figure text in English. Generate figures from a script (never hand-edit images) and open the PNG/PDF to check it. Delete rejected options right away.
-- Report, slides, README and command help tell the same story about how the data was made, above all who labelled it (people or an LLM) and who did the second pass. Before publishing, compare that statement in all of them with the project records. If they disagree, tell the user and propose fixing the wrong one; making another document neutral does not fix it. Never write that people labelled the data without evidence.
+- Report, slides, README and command help tell the same story about how the data was made: its source, and who labelled or checked it (people or a model). Before publishing, compare that statement in all of them with the project records. If they disagree, tell the user and propose fixing the wrong one; making another document neutral does not fix it. Never write that people labelled the data without evidence.
 - Finally, reread the whole file as an outsider who has never seen the project. Rewrite any sentence that needs inside knowledge.
 
 ## B. Project reports (folders under `lead/`): Markdown, Vietnamese
@@ -38,7 +38,7 @@ Two kinds of report, with different rules. Section A applies to both.
 ## C. Course reports (proposal, final report): English, LaTeX
 
 - English, LaTeX, compiled mainly on Overleaf. Follow the course's instruction file for the outline, and use the terms and frameworks from the lectures.
-- References: peer-reviewed conference or journal papers only, no arXiv-only preprints. Look each one up online before adding it and drop unconfirmed fields. Use `\cite{}` with a bibliography at the end (BibTeX or `\bibitem`). Respect the course's limit on the number of references.
+- References: peer-reviewed conference or journal papers only, no arXiv-only preprints. Use `\cite{}` with a bibliography at the end (BibTeX or `\bibitem`). Respect the course's limit on the number of references.
 - Careful academic register. Section and subsection titles are noun phrases. A proposal is written in the future tense and never mentions difficulties met along the way.
 - LaTeX conventions: `itemize` only, never `enumerate` (ordered steps get bold labels such as "Step 1 - ..."). No ";". Limit ":" to labels, refs, URLs and quoted paper titles. Table text left-aligned, cells are phrases without a final period.
 - Default layout unless the project or its template says otherwise: `article`, 11pt, a4paper, 2.5 cm margins, Latin Modern (T1 `fontenc` + `lmodern`, no Times/newtx), default line spacing and default serif bold headings. `\small` only for tables and captions.

@@ -27,7 +27,12 @@
 - Keys and secrets stay on the server. Anything in browser code or a `NEXT_PUBLIC_` variable is public.
 - Check input and permissions on the server for every request, server actions included. Checks in the browser are only for convenience.
 - Show user text as text, never as HTML. If HTML is needed, sanitise it first.
-- HTTPS everywhere. Pin the version of third-party scripts and keep them few. After deployment, check the real response headers, not only the config.
+- HTTPS everywhere. Pin the version of third-party scripts and keep them few.
+
+## Deploy
+
+- Before putting a site on a service that can bill automatically, read its current pricing pages and tell the user the worst case if a bot hits the site: which limits are hard stops (a free plan that refuses requests) and which are only warnings (budget emails). Prefer a setup where a free plan's hard stop sits in front of the paid parts, keep storage private behind that layer, and make the upload script refuse to go past the free storage size.
+- After a deploy, test the live address, not only the local server: the main action from start to end, a refused wrong input, sign-in and sign-out, private files returning 404, the real response headers (not the config), and one desktop and one phone screenshot. Keep test visits out of the statistics (sign in as admin first) and tell the user which counts the test still left behind. Check secrets by name, length or format only, never print their values, and report a weak production password.
 
 ## SEO (public pages only)
 

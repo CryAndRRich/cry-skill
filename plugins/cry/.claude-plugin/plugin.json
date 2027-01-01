@@ -1,7 +1,7 @@
 {
   "name": "cry",
-  "version": "0.8.8",
-  "description": "Personal working rules (cry-core, cry-code, cry-repo, cry-server, cry-ml, cry-research, cry-report, cry-visual, cry-web, cry-study, cry-subject, cry-evolve), an offline HUST timetable planner (cry-hust), cry-tools MCP (cross-project CLAUDE.md lookup, shortcut debt ledger, learnings inbox, local OCR of scans and photos), codebase-memory MCP, and hooks: skill reminders, RTK for compact command output.",
+  "version": "0.8.13",
+  "description": "Personal working rules (cry-core, cry-code, cry-repo, cry-server, cry-ml, cry-research, cry-report, cry-visual, cry-web, cry-study, cry-subject, cry-agent, cry-evolve), an offline HUST timetable planner (cry-hust), cry-tools MCP (cross-project CLAUDE.md lookup, shortcut debt ledger, learnings inbox, local OCR of scans and photos), codebase-memory MCP, and hooks: skill reminders, RTK for compact command output.",
   "author": {
     "name": "CryAndRRich",
     "url": "https://github.com/CryAndRRich"

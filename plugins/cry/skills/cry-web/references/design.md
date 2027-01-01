@@ -7,6 +7,7 @@ A direct wish from the user, the project's existing look or its brand overrides 
 - Take the look from the subject itself: its materials, colours, images and words. If the same design would fit any other product, change it.
 - Start from something real: the user's content, a site they like, or the working habits of that field. Avoiding the list below is not a style: without a real starting point, the page falls into the next common template.
 - One memorable element per page; everything around it stays quiet. Before handing over, remove one decoration.
+- Style of a character or illustration: when the user is unsure or dislikes the current one, render several clearly different, numbered styles side by side in one image, let them pick, then adjust the picked one. This settles faster than reworking one version from descriptions.
 
 ## Avoid unless the user asks
 

@@ -2,6 +2,13 @@
 
 One entry per version pushed to GitHub, covering everything since the previous pushed version. One short line per change; details live in README and the skills.
 
+## 0.8.13
+
+- Folded 15 learnings into the skills and trimmed them; long sections moved to `references/`.
+- Added `cry-agent`: splitting work across subagents, fresh-eyes review (from Google's EGM), hand-off.
+- `cry-research`: grilling rounds for every plan, survey and proposal (from grill-me).
+- `cry-core`: web-reading rules (from Agent Reach); reflect step. `cry-evolve`: mining old conversations, skill audits (from brainmaxxing).
+
 ## 0.8.8
 
 - Added `cry-web`: planning, visual design, UX, engineering and checks for websites and web apps.
